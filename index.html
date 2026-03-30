@@ -23,7 +23,94 @@ body {
     line-height: 1.6;
 }
 
-/* SECTIONS */
+/* --- UPPER RIGHT PROFILE BADGE --- */
+.top-right-profile {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    background: rgba(30, 30, 30, 0.8);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--gold);
+    padding: 8px 12px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 1001; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+.top-mini-img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: 1px solid var(--gold);
+    object-fit: cover;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.top-mini-img:hover {
+    transform: scale(1.1);
+}
+
+.top-right-details {
+    text-align: left;
+}
+
+.top-right-details .name {
+    font-size: 0.75rem;
+    font-weight: bold;
+    color: var(--gold);
+    display: block;
+    text-transform: uppercase;
+}
+
+.top-right-details .sub {
+    font-size: 0.65rem;
+    color: #bbb;
+    display: block;
+    line-height: 1.2;
+}
+
+/* --- FULLSCREEN ZOOM LOGIC --- */
+#zoom-main, #zoom-top {
+    display: none;
+}
+
+.fullscreen-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.95);
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.fullscreen-overlay img {
+    max-width: 90%;
+    max-height: 85%;
+    border: 2px solid var(--gold);
+    border-radius: 10px;
+}
+
+.close-btn {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+}
+
+#zoom-main:checked ~ .fs-main,
+#zoom-top:checked ~ .fs-top {
+    display: flex;
+}
+
+/* --- SECTIONS --- */
 section {
     padding: 50px 20px;
     min-height: 100vh;
@@ -34,7 +121,6 @@ section {
     text-align: center;
 }
 
-/* NAV */
 nav {
     position: fixed;
     bottom: 20px;
@@ -46,6 +132,7 @@ nav {
     border: 1px solid var(--gold);
     display: flex;
     gap: 20px;
+    z-index: 1000;
 }
 
 nav a {
@@ -54,84 +141,31 @@ nav a {
     font-weight: bold;
 }
 
-/* CARD */
 .card {
-    background: linear-gradient(145deg, #1a1a1a, #141414);
+    background: #1a1a1a;
     padding: 20px;
-    border-radius: 15px;
+    border-radius: 12px;
     border-left: 5px solid var(--gold);
     margin: 10px;
     max-width: 350px;
-    box-shadow: 0 0 10px rgba(212,175,55,0.2);
 }
 
 h1, h2 {
     color: var(--gold);
 }
 
-/* PROFILE IMAGE */
 .profile-img {
-    width: 140px;
-    height: 140px;
+    width: 130px;
+    height: 130px;
     border-radius: 50%;
     border: 3px solid var(--gold);
     object-fit: cover;
     margin-bottom: 15px;
-    box-shadow: 0 0 15px var(--gold);
     cursor: pointer;
-    transition: 0.3s ease;
+    transition: 0.3s;
 }
 
-.profile-img:hover {
-    transform: scale(1.1);
-    box-shadow: 0 0 25px var(--gold);
-}
-
-/* CHECKBOX */
-#zoom-toggle {
-    display: none;
-}
-
-/* FULLSCREEN IMAGE */
-.fullscreen {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0,0,0,0.95);
-    justify-content: center;
-    align-items: center;
-    z-index: 999;
-}
-
-.fullscreen img {
-    max-width: 90%;
-    max-height: 90%;
-    border-radius: 10px;
-}
-
-/* SHOW ON CLICK */
-#zoom-toggle:checked ~ .fullscreen {
-    display: flex;
-}
-
-.close {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    cursor: pointer;
-}
-
-/* PROFILE WRAPPER */
-.profile-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-/* SCROLL DOWN */
+/* --- SCROLL DOWN ANIMATION --- */
 .scroll-down {
     margin-top: 40px;
     display: flex;
@@ -142,13 +176,14 @@ h1, h2 {
 }
 
 .scroll-down span {
-    font-size: 0.9rem;
+    font-size: 0.8rem;
     margin-bottom: 8px;
+    color: #bbb;
 }
 
 .arrow {
-    width: 15px;
-    height: 15px;
+    width: 12px;
+    height: 12px;
     border-right: 2px solid var(--gold);
     border-bottom: 2px solid var(--gold);
     transform: rotate(45deg);
@@ -156,7 +191,7 @@ h1, h2 {
 }
 
 @keyframes bounce {
-    0%,100% { transform: translateY(0) rotate(45deg); }
+    0%, 100% { transform: translateY(0) rotate(45deg); }
     50% { transform: translateY(10px) rotate(45deg); }
 }
 
@@ -164,10 +199,35 @@ h1, h2 {
     from { opacity: 0; transform: translateY(10px); }
     to { opacity: 0.7; transform: translateY(0); }
 }
+
+@media (max-width: 500px) {
+    .top-right-details .sub { display: none; }
+    .top-right-profile { padding: 5px; }
+}
 </style>
+
 </head>
 
 <body>
+
+<!-- 1. TOP RIGHT MINI PROFILE -->
+<input type="checkbox" id="zoom-top">
+<div class="top-right-profile">
+    <label for="zoom-top">
+        <img src="myimage.jpeg" alt="Samuel" class="top-mini-img">
+    </label>
+    <div class="top-right-details">
+        <span class="name">Igbokoyi Samuel O.</span>
+        <span class="sub">Computer Science</span>
+        <span class="sub">Level 200</span>
+        <span class="sub">No: Educ2402034</span>
+    </div>
+</div>
+
+<div class="fullscreen-overlay fs-top">
+    <label for="zoom-top" class="close-btn"></label>
+    <img src="myimage.jpeg">
+</div>
 
 <nav>
     <a href="#home">Home</a>
@@ -176,78 +236,60 @@ h1, h2 {
     <a href="#contact">Contact</a>
 </nav>
 
-<!-- HOME -->
+<!-- 2. HOME SECTION -->
 <section id="home">
+    
+    <input type="checkbox" id="zoom-main">
 
-<div class="profile-container">
-
-    <input type="checkbox" id="zoom-toggle">
-
-    <label for="zoom-toggle">
+    <label for="zoom-main">
         <img class="profile-img" src="myimage.jpeg" alt="My Image">
     </label>
 
-    <div class="fullscreen">
-        <label for="zoom-toggle" class="close"></label>
+    <div class="fullscreen-overlay fs-main">
+        <label for="zoom-main" class="close-btn"></label>
         <img src="myimage.jpeg">
     </div>
 
     <h1>Welcome to my Profile Space</h1>
-
     <p>I'm <strong>Samuel Igbokoyi</strong>.</p>
     <p>Matric No: <strong>Educ2402034</strong>.</p>
-    <p>A 200L Computer Science Student & a Web development enthusiast (More especially frontend)Who is also into other things.</p>
+    <p>A 200L Computer Science Student & Web Enthusiast.</p>
 
-    <!-- SCROLL TEXT (after introduction as you requested) -->
+    <!-- ORIGINAL SCROLL FUNCTION -->
     <div class="scroll-down">
         <span>Scroll down to know more</span>
         <div class="arrow"></div>
     </div>
 
-</div>
-
 </section>
 
 <!-- ABOUT -->
 <section id="about" style="background:#121212;">
-<h2>The Full Story</h2>
-
-<p>I study at <strong>Sikiru Adetona college of education science and technology</strong> (affiliated with OOU).</p>
-
-<div class="card">
-<p>
-I am a gamer, a lover of movies, and also love practicing coding which I often use the alias 
-<strong>Golden Frost Dev</strong> majorly they all have Golden in them I mean all my practice 
-projects <strong>Golden Frost</strong>.
-</p>
-
-<p>
-I hope one day I will be able to build secure sites free from the terror of black hackers.
-</p>
-</div>
+    <h2>The Full Story</h2>
+    <p>I study at <strong>Sikiru Adetona college of education science and technology</strong>.</p>
+    <div class="card">
+        <p>I am a gamer, a lover of movies, and also love practicing coding which I often use the alias <strong>Golden Frost Dev</strong>.</p>
+        <p>I hope one day I will be able to build secure sites free from the terror of black hackers.</p>
+    </div>
 </section>
 
 <!-- HOBBIES -->
 <section id="hobbies">
-<h2>What I Do</h2>
-
-<div class="card"><h3>💻 Coding</h3><p>Building cool stuff on the side.</p></div>
-<div class="card"><h3>🎮 Gaming</h3><p>I love a good challenge.</p></div>
-<div class="card"><h3>🎬 Movies</h3><p>Best way to switch off the brain.</p></div>
-<div class="card"><h3>💰 Making Money</h3><p>Finding smart ways to earn and grow.</p></div>
-<div class="card"><h3>📚 Discovering Knowledge</h3><p>Always learning and improving.</p></div>
-
+    <h2>What I Do</h2>
+    <div class="card"><h3>💻 Coding</h3><p>Building cool stuff on the side.</p></div>
+    <div class="card"><h3>🎮 Gaming</h3><p>I love a good challenge.</p></div>
+    <div class="card"><h3>🎬 Movies</h3><p>Best way to switch off the brain.</p></div>
+    <div class="card"><h3>💰 Making Money</h3><p>Finding smart ways to earn and grow.</p></div>
+    <div class="card"><h3>📚 Discovering Knowledge</h3><p>Always learning and improving.</p></div>
 </section>
 
 <!-- CONTACT -->
 <section id="contact" style="background:#121212;">
-<h2>Contact Me</h2>
-
-<div class="card">
-<p>Email: samueloluwatunmininu539@gmail.com</p>
-<p>Phone: +234 906 142 8865</p>
-</div>
-
+    <h2>Contact Me</h2>
+    <div class="card">
+        <p>Email: samueloluwatunmininu539@gmail.com</p>
+        <p>Phone: +234 906 142 8865</p>
+    </div>
 </section>
 
 </body>
